@@ -27,7 +27,7 @@ Analizar las diferencias en longitud y composición de bases nitrogenadas entre 
 6. Construcción de un árbol filogenético mediante el método Neighbor-Joining.
 
 ## Ejecución
-Abrir el archivo `codigo/ev02.R` en RStudio e instalar las dependencias necesarias antes de ejecutar el análisis.
+Abrir el archivo `codigo/analisis_filogenetico_SARS-CoV-2.R` en RStudio e instalar las dependencias necesarias antes de ejecutar el análisis.
 
 ## Autora
 Diana Laura De La Torre Trueba
