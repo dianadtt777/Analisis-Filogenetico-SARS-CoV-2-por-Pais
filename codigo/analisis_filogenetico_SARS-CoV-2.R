@@ -4,7 +4,7 @@ library(Biostrings)
 library(ggplot2)
 library(msa)
 library(ape)
-
+setwd("C:/Users/Diana Laura/Desktop/Analisis-Filogenetico-SARS-CoV-2-por-Pais/Analisis-Filogenetico-SARS-CoV-2-por-Pais")
 # 1. Leer múltiples archivos FASTA 
 lecturamultiple_fasta <- function(ruta_carpeta, pattern = "\\.fasta$") {
   
@@ -35,7 +35,7 @@ lecturamultiple_fasta <- function(ruta_carpeta, pattern = "\\.fasta$") {
 }
 
 # 2. Ejecutar función
-secuencias <- lecturamultiple_fasta("C:/Users/Diana Laura/Desktop/Analisis-Filogenetico-SARS-CoV-2-por-Pais/paises_secuencias")
+secuencias <- lecturamultiple_fasta("paises_secuencias")
 
 # 3. Longitud total por archivo
 longitud_de_viruses <- data.frame(
@@ -107,6 +107,13 @@ alignment_dnabin <- msaConvert(alignment, type = "ape::DNAbin")
 tree <- nj(dist.dna(alignment_dnabin))
 
 # 12. Gráfica del árbol
-plot(tree, 
+png("resultados/arbol_filogenetico.png",
+    width = 1600,
+    height = 1200,
+    res = 150)
+
+plot(tree,
      main = "Árbol filogenético de virus por país",
      cex = 0.8)
+
+dev.off()
